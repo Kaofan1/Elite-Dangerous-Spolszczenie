@@ -1,8 +1,8 @@
 {
-  "name": "Spolszczenie PL (pakiet startowy)",
-  "version": "0.3.5",
+  "name": "Spolszczenie PL (pełne)",
+  "version": "1.0.0",
   "gameVersion": "4.5.0.0",
-  "description": "Polskie menu, opcje i wspólne przyciski. Pełna czcionka gry, bez zmiany fontów.",
+  "description": "Pełne polskie tłumaczenie interfejsu i tekstów gry. Poprawne polskie znaki.",
   "stringsFile": "strings.json",
   "files": [
     {

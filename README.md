@@ -15,7 +15,7 @@ Repozytorium: <https://github.com/Kaofan1/Elite-Dangerous-Spolszczenie>
 ## Pobieranie i instalacja
 
 1. Wejdź w zakładkę **Releases** i pobierz `ED-Spolszczenie-Launcher.exe`.
-2. Uruchom plik. Nie trzeba instalować .NET — launcher jest samodzielny.
+2. Uruchom plik. Nie trzeba instalować .NET — launcher jest samodzielny. Gdy nie ma paczki obok launchera, pobiera ją sam z GitHuba.
 3. Wybierz wykrytą wersję gry.
 4. Kliknij **Zainstaluj spolszczenie**.
 5. Uruchom grę.
@@ -42,14 +42,16 @@ git push origin v2.1.0
 
 ## Co tłumaczy paczka
 
-To **pakiet startowy**, a nie pełne tłumaczenie całej gry:
+Paczka zawiera **pełne tłumaczenie tekstów gry**:
 
-- 225 tekstów: menu, opcje, wspólne przyciski,
+- ponad 179 tysięcy tekstów: menu, opcje, stacje, stocznia, wyposażenie, mapa galaktyki, kodeks, misje, komunikaty i opisy,
 - 5 plików dodatku,
 - pełna czcionka Hypatia Sans Pro z gry (`custom_fonts=0`),
 - polskie znaki są poprawne, bez prostokątów i zniekształceń.
 
-Gra jest aktualizowana przez Frontier. Po dużej aktualizacji część tekstów może wrócić do angielskiego — wtedy uruchom launcher i sprawdź paczkę ponownie.
+Teksty przetłumaczył model językowy, a najważniejsze pojęcia gry poprawia ręczny słownik. Nazwy własne, statków i malowań mogą zostać po angielsku.
+
+Gra jest aktualizowana przez Frontier. Po dużej aktualizacji nowe teksty mogą być po angielsku — wtedy uruchom launcher i pobierz nowszą paczkę.
 
 ## Struktura projektu
 
@@ -82,6 +84,8 @@ Ponowne wygenerowanie paczki:
 ```bash
 python tools/build-pack.py
 ```
+
+Skrypt pobiera pełną listę tekstów angielskich z projektu ED RU FIX, a tłumaczenia bierze z `tools/curated_pl.json` i `tools/glossary_pl.json` oraz z pamięci tłumaczeń w `.work/pl_cache.jsonl`.
 
 Sprawdzenie paczki z linii poleceń:
 

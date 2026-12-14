@@ -40,9 +40,13 @@ public sealed class MainForm : Form
         RefreshInstalls();
         CheckPack(false);
         Log("Launcher gotowy.");
-        if (!Directory.Exists(_packDir))
+        if (string.Equals(_packDir, _defaultPackDir, StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(_manifest?.Version, UpdateService.ExpectedPackVersion, StringComparison.OrdinalIgnoreCase))
         {
-            Log("Brak folderu paczki. Kliknij „Szablon”, aby utworzyć przykładową paczkę.");
+            Log(_manifest is null
+                ? "Brak paczki. Pobieram ją z GitHuba..."
+                : $"Jest nowsza paczka ({UpdateService.ExpectedPackVersion}). Pobieram ją z GitHuba...");
+            _ = DownloadPackAsync();
         }
 
         _ = CheckForUpdatesAsync(false);
@@ -1337,8 +1341,35 @@ public sealed class MainForm : Form
         dialog.ShowDialog(this);
     }
 
+    private async Task DownloadPackAsync()
+    {
+        try
+        {
+            var ok = await UpdateService.DownloadPackAsync(_packDir, Log, CancellationToken.None);
+            if (ok)
+            {
+                CheckPack(true);
+                Log("Paczka gotowa do instalacji.");
+            }
+            else
+            {
+                Log("Nie udało się pobrać paczki. Pobierz ED-Spolszczenie-Pack.zip z GitHuba.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Log("Błąd pobierania paczki: " + ex.Message);
+        }
+    }
+
     private void Log(string message)
     {
+        if (_log.InvokeRequired)
+        {
+            _log.BeginInvoke(new Action<string>(Log), message);
+            return;
+        }
+
         _log.AppendText($"[{DateTime.Now:HH:mm:ss}] {message}{Environment.NewLine}");
         _log.SelectionStart = _log.TextLength;
         _log.ScrollToCaret();

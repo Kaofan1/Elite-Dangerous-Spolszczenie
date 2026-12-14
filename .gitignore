@@ -5,3 +5,5 @@ obj/
 .freebuff/
 
 .cloud-attachments/
+.work/
+__pycache__/

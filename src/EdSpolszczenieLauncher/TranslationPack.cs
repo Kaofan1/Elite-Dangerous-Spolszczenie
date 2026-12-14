@@ -185,6 +185,7 @@ public static class TranslationPack
             CompareLineBreaks(label, entry.English, entry.Polish, report);
 
             if (!string.IsNullOrWhiteSpace(entry.English) &&
+                !string.Equals(entry.Note, "nazwa własna", StringComparison.OrdinalIgnoreCase) &&
                 string.Equals(entry.English.Trim(), entry.Polish.Trim(), StringComparison.OrdinalIgnoreCase))
             {
                 report.Warning("Polski tekst jest taki sam jak angielski. Sprawdź, czy to nazwa własna.", label);

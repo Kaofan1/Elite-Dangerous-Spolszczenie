@@ -14,6 +14,9 @@ public sealed record UpdateInfo(string Version, string Title, string DownloadUrl
 public static class UpdateService
 {
     public const string RepositoryUrl = "https://github.com/Kaofan1/Elite-Dangerous-Spolszczenie";
+
+    /// <summary>Wersja paczki dolaczonej do najnowszego wydania.</summary>
+    public const string ExpectedPackVersion = "1.0.0";
     private const string LatestReleaseUrl =
         "https://api.github.com/repos/Kaofan1/Elite-Dangerous-Spolszczenie/releases/latest";
 
@@ -63,6 +66,90 @@ public static class UpdateService
             asset.DownloadUrl,
             release.HtmlUrl,
             release.Body ?? "");
+    }
+
+    /// <summary>Downloads the translation pack from the latest release into the pack folder.</summary>
+    public static async Task<bool> DownloadPackAsync(
+        string packDir,
+        Action<string> log,
+        CancellationToken cancellationToken)
+    {
+        using var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("ED-Spolszczenie-Launcher/" + CurrentVersion);
+        client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+
+        using var response = await client.GetAsync(LatestReleaseUrl, cancellationToken);
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            log("Brak wydania z paczką na GitHub. Pobierz paczkę ręcznie.");
+            return false;
+        }
+
+        response.EnsureSuccessStatusCode();
+        var release = await response.Content.ReadFromJsonAsync<Release>(
+            cancellationToken: cancellationToken);
+        var asset = release?.Assets.FirstOrDefault(a =>
+            a.Name.EndsWith("ED-Spolszczenie-Pack.zip", StringComparison.OrdinalIgnoreCase));
+        if (asset is null || string.IsNullOrWhiteSpace(asset.DownloadUrl))
+        {
+            log("Wydanie nie ma pliku ED-Spolszczenie-Pack.zip.");
+            return false;
+        }
+
+        var tempDir = Path.Combine(Path.GetTempPath(), "ED-Spolszczenie-Pack");
+        Directory.CreateDirectory(tempDir);
+        var zipPath = Path.Combine(tempDir, "pack.zip");
+        var unpackDir = Path.Combine(tempDir, "unpacked");
+
+        log("Pobieram paczkę spolszczenia...");
+        await using (var source = await client.GetStreamAsync(asset.DownloadUrl, cancellationToken))
+        await using (var file = File.Create(zipPath))
+        {
+            await source.CopyToAsync(file, cancellationToken);
+        }
+
+        if (new FileInfo(zipPath).Length < 10_000)
+        {
+            log("Pobrana paczka jest za mała. Przerwano.");
+            return false;
+        }
+
+        if (Directory.Exists(unpackDir))
+        {
+            Directory.Delete(unpackDir, true);
+        }
+
+        System.IO.Compression.ZipFile.ExtractToDirectory(zipPath, unpackDir);
+        if (!File.Exists(Path.Combine(unpackDir, "manifest.json")))
+        {
+            log("Paczka nie ma manifest.json. Przerwano.");
+            return false;
+        }
+
+        Directory.CreateDirectory(packDir);
+        foreach (var directory in Directory.GetDirectories(unpackDir, "*", SearchOption.AllDirectories))
+        {
+            Directory.CreateDirectory(Path.Combine(packDir, Path.GetRelativePath(unpackDir, directory)));
+        }
+
+        foreach (var file in Directory.GetFiles(unpackDir, "*", SearchOption.AllDirectories))
+        {
+            var target = Path.Combine(packDir, Path.GetRelativePath(unpackDir, file));
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            File.Copy(file, target, true);
+        }
+
+        try
+        {
+            Directory.Delete(tempDir, true);
+        }
+        catch
+        {
+            // Zostaw pliki tymczasowe, jeśli sa zablokowane.
+        }
+
+        log("Paczka spolszczenia pobrana.");
+        return true;
     }
 
     public static async Task DownloadAndRestartAsync(UpdateInfo update, CancellationToken cancellationToken)

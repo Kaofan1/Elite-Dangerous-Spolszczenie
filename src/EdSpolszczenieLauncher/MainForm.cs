@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 
@@ -10,11 +11,13 @@ public sealed class MainForm : Form
     private readonly RichTextBox _report = new();
     private readonly RichTextBox _log = new();
     private readonly Label _packPath = new();
-    private readonly Button _installButton = new();
-    private readonly Button _restoreButton = new();
+    private readonly EliteButton _installButton = new("Zainstaluj spolszczenie");
+    private readonly EliteButton _restoreButton = new("Przywróć angielski", false);
     private readonly Label _statusLabel = new();
     private readonly Label _packBadge = new();
     private readonly Label _gameCount = new();
+    private readonly Label _sidebarGameCount = new();
+    private readonly Label _sidebarPackVersion = new();
     private readonly Button _updateButton = new();
 
     private readonly LauncherSettings _settings;
@@ -49,141 +52,366 @@ public sealed class MainForm : Form
     {
         Text = "ED Spolszczenie Launcher";
         StartPosition = FormStartPosition.Manual;
-        ClientSize = new Size(1160, 820);
-        MinimumSize = new Size(980, 720);
+        FormBorderStyle = FormBorderStyle.None;
+        ClientSize = new Size(1240, 760);
+        MinimumSize = new Size(1000, 660);
         BackColor = UiTheme.Background;
         ForeColor = UiTheme.Text;
-        Font = UiTheme.Font(9.5f);
+        Font = UiTheme.Font(9f);
         AutoScaleMode = AutoScaleMode.Dpi;
+        DoubleBuffered = true;
+
+        var shell = new StarFieldPanel { Dock = DockStyle.Fill };
+        Controls.Add(shell);
 
         var root = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            Padding = new Padding(22, 16, 22, 10),
             ColumnCount = 1,
-            RowCount = 5
+            RowCount = 2,
+            Margin = new Padding(0)
         };
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 88));
-        root.RowStyles.Add(new RowStyle(SizeType.Percent, 56));
-        root.RowStyles.Add(new RowStyle(SizeType.Percent, 24));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 58));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 22));
-        Controls.Add(root);
+        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+        root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        root.Controls.Add(BuildTitleBar(), 0, 0);
 
-        root.Controls.Add(BuildHeader(), 0, 0);
+        var body = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            Padding = new Padding(24, 16, 24, 18),
+            ColumnCount = 2,
+            RowCount = 1,
+            Margin = new Padding(0)
+        };
+        body.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 350));
+        body.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        body.Controls.Add(BuildSidebar(), 0, 0);
+        body.Controls.Add(BuildContent(), 1, 0);
+        root.Controls.Add(body, 0, 1);
+        shell.Controls.Add(root);
+    }
 
-        var content = new TableLayoutPanel
+    private Control BuildTitleBar()
+    {
+        var bar = new Panel { Dock = DockStyle.Fill, BackColor = Color.FromArgb(4, 7, 11) };
+        bar.Paint += (_, e) =>
+        {
+            using var textBrush = new SolidBrush(UiTheme.Text);
+            using var mutedBrush = new SolidBrush(UiTheme.Muted);
+            using var border = new Pen(UiTheme.Border);
+            using var brandFont = UiTheme.Font(8.5f, FontStyle.Bold);
+            using var stateFont = UiTheme.Font(7.5f);
+
+            e.Graphics.DrawString("ED  //  SPOLSZCZENIE", brandFont, textBrush, 24, 16);
+            var state = $"LAUNCHER  {UpdateService.CurrentVersion}      ·      SYSTEM GOTOWY";
+            var stateSize = e.Graphics.MeasureString(state, stateFont);
+            e.Graphics.DrawString(state, stateFont, mutedBrush,
+                (bar.Width - stateSize.Width) / 2, 19);
+            e.Graphics.DrawLine(border, 0, bar.Height - 1, bar.Width, bar.Height - 1);
+        };
+
+        var windowButtons = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Right,
+            Width = 96,
+            FlowDirection = FlowDirection.RightToLeft,
+            WrapContents = false,
+            BackColor = Color.Transparent,
+            Margin = new Padding(0),
+            Padding = new Padding(0, 0, 8, 0)
+        };
+
+        var close = new Button
+        {
+            Text = "✕",
+            Width = 38,
+            Height = 30,
+            FlatStyle = FlatStyle.Flat,
+            FlatAppearance = { BorderSize = 0 },
+            BackColor = Color.FromArgb(4, 7, 11),
+            ForeColor = UiTheme.Muted,
+            Font = UiTheme.Font(10f),
+            Cursor = Cursors.Hand,
+            Margin = new Padding(0, 9, 0, 0)
+        };
+        close.Click += (_, _) => Close();
+        close.MouseEnter += (_, _) => close.BackColor = Color.FromArgb(92, 32, 32);
+        close.MouseLeave += (_, _) => close.BackColor = Color.FromArgb(4, 7, 11);
+
+        var minimize = new Button
+        {
+            Text = "—",
+            Width = 38,
+            Height = 30,
+            FlatStyle = FlatStyle.Flat,
+            FlatAppearance = { BorderSize = 0 },
+            BackColor = Color.FromArgb(4, 7, 11),
+            ForeColor = UiTheme.Muted,
+            Font = UiTheme.Font(9f),
+            Cursor = Cursors.Hand,
+            Margin = new Padding(0, 9, 0, 0)
+        };
+        minimize.Click += (_, _) => WindowState = FormWindowState.Minimized;
+        minimize.MouseEnter += (_, _) => minimize.BackColor = UiTheme.SurfaceRaised;
+        minimize.MouseLeave += (_, _) => minimize.BackColor = Color.FromArgb(4, 7, 11);
+
+        windowButtons.Controls.Add(close);
+        windowButtons.Controls.Add(minimize);
+        bar.Controls.Add(windowButtons);
+
+        MouseEventHandler drag = (_, e) =>
+        {
+            if (e.Button != MouseButtons.Left)
+            {
+                return;
+            }
+
+            ReleaseCapture();
+            SendMessage(Handle, 0xA1, (IntPtr)2, IntPtr.Zero);
+        };
+        bar.MouseDown += drag;
+        return bar;
+    }
+
+    private Control BuildSidebar()
+    {
+        var sidebar = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 7,
+            Margin = new Padding(0, 0, 28, 0)
+        };
+        sidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 224));
+        sidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 78));
+        sidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 56));
+        sidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+        sidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
+        sidebar.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        sidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 98));
+
+        var logo = new EliteLogoPanel { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 8) };
+        sidebar.Controls.Add(logo, 0, 0);
+        sidebar.Controls.Add(BuildStats(), 0, 1);
+
+        _installButton.Dock = DockStyle.Fill;
+        _installButton.Height = 48;
+        _installButton.Margin = new Padding(0, 4, 0, 6);
+        _installButton.Click += (_, _) => InstallPack();
+        sidebar.Controls.Add(_installButton, 0, 2);
+
+        _restoreButton.Dock = DockStyle.Fill;
+        _restoreButton.Height = 42;
+        _restoreButton.Margin = new Padding(0, 0, 0, 6);
+        _restoreButton.Click += (_, _) => RestoreEnglish();
+        sidebar.Controls.Add(_restoreButton, 0, 3);
+
+        var utilities = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
             ColumnCount = 2,
             RowCount = 1,
-            Margin = new Padding(0, 0, 0, 12)
+            Margin = new Padding(0)
         };
-        content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 59));
-        content.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 41));
-        content.Controls.Add(BuildGamesCard(), 0, 0);
-        content.Controls.Add(BuildPackCard(), 1, 0);
-        root.Controls.Add(content, 0, 1);
+        utilities.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        utilities.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        var refresh = new EliteButton("Odśwież", false) { Dock = DockStyle.Fill, Height = 38, Margin = new Padding(0, 0, 4, 0) };
+        refresh.Click += (_, _) => RefreshInstalls();
+        var help = new EliteButton("Pomoc", false) { Dock = DockStyle.Fill, Height = 38, Margin = new Padding(4, 0, 0, 0) };
+        help.Click += (_, _) => ShowHelp();
+        utilities.Controls.Add(refresh, 0, 0);
+        utilities.Controls.Add(help, 1, 0);
+        sidebar.Controls.Add(utilities, 0, 4);
 
-        root.Controls.Add(BuildLogCard(), 0, 2);
-        root.Controls.Add(BuildActions(), 0, 3);
-        root.Controls.Add(BuildFooter(), 0, 4);
+        var bottom = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 3,
+            Margin = new Padding(0)
+        };
+        bottom.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
+        bottom.RowStyles.Add(new RowStyle(SizeType.Absolute, 24));
+        bottom.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+        _updateButton.Text = "Sprawdź aktualizacje";
+        _updateButton.Dock = DockStyle.Fill;
+        _updateButton.Height = 32;
+        _updateButton.FlatStyle = FlatStyle.Flat;
+        _updateButton.FlatAppearance.BorderColor = UiTheme.Border;
+        _updateButton.FlatAppearance.BorderSize = 1;
+        _updateButton.UseVisualStyleBackColor = false;
+        _updateButton.BackColor = UiTheme.Surface;
+        _updateButton.ForeColor = UiTheme.Muted;
+        _updateButton.Font = UiTheme.Font(8f);
+        _updateButton.Cursor = Cursors.Hand;
+        _updateButton.Click += (_, _) => _ = CheckForUpdatesAsync(true);
+        _updateButton.MouseEnter += (_, _) => _updateButton.BackColor = UiTheme.SurfaceRaised;
+        _updateButton.MouseLeave += (_, _) => _updateButton.BackColor = UiTheme.Surface;
+        bottom.Controls.Add(_updateButton, 0, 0);
+
+        var github = new LinkLabel
+        {
+            Text = "GitHub  ↗",
+            Dock = DockStyle.Fill,
+            LinkColor = UiTheme.Accent,
+            ActiveLinkColor = UiTheme.AccentHover,
+            VisitedLinkColor = UiTheme.Accent,
+            Font = UiTheme.Font(8f),
+            TextAlign = ContentAlignment.MiddleLeft
+        };
+        github.LinkClicked += (_, _) => OpenUrl(UpdateService.RepositoryUrl);
+        bottom.Controls.Add(github, 0, 1);
+
+        _statusLabel.Dock = DockStyle.Fill;
+        _statusLabel.ForeColor = UiTheme.Muted;
+        _statusLabel.Font = UiTheme.Font(7.5f);
+        _statusLabel.TextAlign = ContentAlignment.TopLeft;
+        _statusLabel.Text = "Gotowy";
+        bottom.Controls.Add(_statusLabel, 0, 2);
+        sidebar.Controls.Add(bottom, 0, 6);
+        return sidebar;
     }
 
-    private Control BuildHeader()
+    private Control BuildStats()
+    {
+        var stats = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 2,
+            RowCount = 1,
+            Margin = new Padding(0)
+        };
+        stats.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        stats.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+
+        var games = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 1, Margin = new Padding(0) };
+        games.RowStyles.Add(new RowStyle(SizeType.Absolute, 20));
+        games.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        games.Controls.Add(new Label
+        {
+            Text = "WERSJE GRY",
+            Dock = DockStyle.Fill,
+            Font = UiTheme.Font(7f, FontStyle.Bold),
+            ForeColor = UiTheme.Muted,
+            TextAlign = ContentAlignment.BottomLeft
+        }, 0, 0);
+        _sidebarGameCount.Dock = DockStyle.Fill;
+        _sidebarGameCount.Font = UiTheme.Display(19f, FontStyle.Bold);
+        _sidebarGameCount.ForeColor = UiTheme.Text;
+        _sidebarGameCount.TextAlign = ContentAlignment.MiddleLeft;
+        games.Controls.Add(_sidebarGameCount, 0, 1);
+
+        var pack = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 1, Margin = new Padding(0) };
+        pack.RowStyles.Add(new RowStyle(SizeType.Absolute, 20));
+        pack.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        pack.Controls.Add(new Label
+        {
+            Text = "PACZKA",
+            Dock = DockStyle.Fill,
+            Font = UiTheme.Font(7f, FontStyle.Bold),
+            ForeColor = UiTheme.Muted,
+            TextAlign = ContentAlignment.BottomLeft
+        }, 0, 0);
+        _sidebarPackVersion.Dock = DockStyle.Fill;
+        _sidebarPackVersion.Font = UiTheme.Display(19f, FontStyle.Bold);
+        _sidebarPackVersion.ForeColor = UiTheme.Accent;
+        _sidebarPackVersion.TextAlign = ContentAlignment.MiddleLeft;
+        pack.Controls.Add(_sidebarPackVersion, 0, 1);
+
+        stats.Controls.Add(games, 0, 0);
+        stats.Controls.Add(pack, 1, 0);
+        return stats;
+    }
+
+    private Control BuildContent()
+    {
+        var content = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 4,
+            Margin = new Padding(0)
+        };
+        content.RowStyles.Add(new RowStyle(SizeType.Absolute, 52));
+        content.RowStyles.Add(new RowStyle(SizeType.Absolute, 100));
+        content.RowStyles.Add(new RowStyle(SizeType.Percent, 45));
+        content.RowStyles.Add(new RowStyle(SizeType.Percent, 55));
+
+        content.Controls.Add(BuildContentHeader(), 0, 0);
+        content.Controls.Add(new HeroBannerPanel { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 10) }, 0, 1);
+        content.Controls.Add(BuildGamesCard(), 0, 2);
+        content.Controls.Add(BuildBottomCards(), 0, 3);
+        return content;
+    }
+
+    private Control BuildBottomCards()
+    {
+        var bottom = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 2,
+            RowCount = 1,
+            Margin = new Padding(0)
+        };
+        bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62));
+        bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38));
+        bottom.Controls.Add(BuildPackCard(), 0, 0);
+        bottom.Controls.Add(BuildLogCard(), 1, 0);
+        return bottom;
+    }
+
+    private Control BuildContentHeader()
     {
         var header = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
             ColumnCount = 2,
             RowCount = 1,
-            Margin = new Padding(0)
+            Margin = new Padding(0, 0, 0, 8)
         };
         header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        header.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 300));
+        header.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130));
 
-        var brand = new TableLayoutPanel
+        var left = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 1, Margin = new Padding(0) };
+        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 28));
+        left.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        left.Controls.Add(new Label
         {
+            Text = "CENTRUM DOWODZENIA",
             Dock = DockStyle.Fill,
-            ColumnCount = 2,
-            RowCount = 1,
-            Margin = new Padding(0)
-        };
-        brand.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 8));
-        brand.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-
-        var bar = new Panel { Dock = DockStyle.Fill, BackColor = UiTheme.Accent, Margin = new Padding(0, 5, 16, 5) };
-        brand.Controls.Add(bar, 0, 0);
-
-        var text = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, ColumnCount = 1, Margin = new Padding(0) };
-        text.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
-        text.RowStyles.Add(new RowStyle(SizeType.Absolute, 22));
-        text.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        text.Controls.Add(new Label
-        {
-            Text = "ELITE DANGEROUS",
-            Dock = DockStyle.Fill,
-            Font = UiTheme.Font(21f, FontStyle.Bold),
+            Font = UiTheme.Font(12f, FontStyle.Bold),
             ForeColor = UiTheme.Text,
             TextAlign = ContentAlignment.MiddleLeft
         }, 0, 0);
-        text.Controls.Add(new Label
+        left.Controls.Add(new Label
         {
-            Text = "SPOLSZCZENIE",
+            Text = "Wybrana wersja gry otrzyma polskie menu i przyciski. Oryginały zostaną zapisane w kopii zapasowej.",
             Dock = DockStyle.Fill,
-            Font = UiTheme.Font(9f, FontStyle.Bold),
-            ForeColor = UiTheme.Accent,
-            TextAlign = ContentAlignment.MiddleLeft
-        }, 0, 1);
-        text.Controls.Add(new Label
-        {
-            Text = "Instalacja · kopie zapasowe · automatyczne aktualizacje",
-            Dock = DockStyle.Fill,
-            Font = UiTheme.Font(8.5f),
+            Font = UiTheme.Font(8f),
             ForeColor = UiTheme.Muted,
-            TextAlign = ContentAlignment.MiddleLeft
-        }, 0, 2);
-        brand.Controls.Add(text, 1, 0);
-        header.Controls.Add(brand, 0, 0);
+            TextAlign = ContentAlignment.TopLeft
+        }, 0, 1);
 
-        var right = new FlowLayoutPanel
+        var version = new Label
         {
+            Text = $"ED // PL\nv{UpdateService.CurrentVersion}",
             Dock = DockStyle.Fill,
-            FlowDirection = FlowDirection.RightToLeft,
-            WrapContents = false,
-            Margin = new Padding(0)
+            Font = UiTheme.Font(8f, FontStyle.Bold),
+            ForeColor = UiTheme.Accent,
+            TextAlign = ContentAlignment.MiddleRight
         };
-        var github = new LinkLabel
-        {
-            Text = "GitHub  ↗",
-            LinkColor = UiTheme.Muted,
-            ActiveLinkColor = UiTheme.Accent,
-            VisitedLinkColor = UiTheme.Muted,
-            Font = UiTheme.Font(8.5f),
-            AutoSize = true,
-            Margin = new Padding(14, 20, 0, 0)
-        };
-        github.LinkClicked += (_, _) => OpenUrl(UpdateService.RepositoryUrl);
 
-        _updateButton.Text = "Sprawdź aktualizacje";
-        _updateButton.AutoSize = false;
-        _updateButton.Width = 230;
-        _updateButton.Height = 32;
-        _updateButton.FlatStyle = FlatStyle.Flat;
-        _updateButton.FlatAppearance.BorderColor = UiTheme.Border;
-        _updateButton.FlatAppearance.BorderSize = 1;
-        _updateButton.BackColor = UiTheme.Surface;
-        _updateButton.ForeColor = UiTheme.Text;
-        _updateButton.Font = UiTheme.Font(8.5f);
-        _updateButton.Cursor = Cursors.Hand;
-        _updateButton.Margin = new Padding(12, 13, 0, 0);
-        _updateButton.Click += (_, _) => _ = CheckForUpdatesAsync(true);
-
-        right.Controls.Add(github);
-        right.Controls.Add(_updateButton);
-        header.Controls.Add(right, 1, 0);
+        header.Controls.Add(left, 0, 0);
+        header.Controls.Add(version, 1, 0);
         return header;
     }
+
+    [DllImport("user32.dll")]
+    private static extern bool ReleaseCapture();
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
     private Control BuildGamesCard()
     {
@@ -243,7 +471,7 @@ public sealed class MainForm : Form
 
     private Control BuildPackCard()
     {
-        var card = new CardPanel { Dock = DockStyle.Fill, Margin = new Padding(8, 0, 0, 0) };
+        var card = new CardPanel { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 8, 0) };
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Margin = new Padding(0) };
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 24));
@@ -300,7 +528,7 @@ public sealed class MainForm : Form
 
     private Control BuildLogCard()
     {
-        var card = new CardPanel { Dock = DockStyle.Fill, Padding = new Padding(14, 10, 14, 12) };
+        var card = new CardPanel { Dock = DockStyle.Fill, Padding = new Padding(14, 10, 14, 12), Margin = new Padding(8, 0, 0, 0) };
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Margin = new Padding(0) };
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 24));
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
@@ -495,6 +723,8 @@ public sealed class MainForm : Form
         _statusLabel.Text = $"Wersje gry: {_installs.Count}   |   Paczka: {pack}   |   {(_reportData?.HasErrors == true ? "Paczka ma błędy" : "Gotowy")}";
         _gameCount.Text = _installs.Count.ToString();
         _packBadge.Text = _manifest?.Version ?? "brak";
+        _sidebarGameCount.Text = _installs.Count.ToString();
+        _sidebarPackVersion.Text = _manifest?.Version ?? "brak";
         _restoreButton.Enabled = true;
         _restoreButton.ForeColor = _installs.Any(TranslationInstaller.HasRecord) ? UiTheme.Text : UiTheme.Muted;
     }
@@ -1118,6 +1348,13 @@ public sealed class MainForm : Form
     {
         base.OnShown(e);
         var area = Screen.PrimaryScreen?.WorkingArea ?? Screen.GetWorkingArea(this);
+        var width = Math.Min(1240, Math.Max(1000, area.Width - 32));
+        var height = Math.Min(760, Math.Max(660, area.Height - 32));
+        if (ClientSize.Width > width || ClientSize.Height > height)
+        {
+            ClientSize = new Size(width, height);
+        }
+
         Location = new Point(
             area.Left + Math.Max(0, (area.Width - Width) / 2),
             area.Top + Math.Max(0, (area.Height - Height) / 2));

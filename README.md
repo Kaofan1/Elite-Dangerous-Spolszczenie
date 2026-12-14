@@ -30,14 +30,14 @@ Launcher sprawdza przy starcie najnowszy release w tym repozytorium. Gdy znajdzi
 
 Wymagania dla release:
 
-- tag w formacie `v2.0.0` (albo `2.0.0`),
+- tag w formacie `v2.1.0` (albo `2.1.0`),
 - asset dokładnie o nazwie `ED-Spolszczenie-Launcher.exe`.
 
 Workflow `.github/workflows/release.yml` robi to automatycznie po wysłaniu tagu:
 
 ```bash
-git tag v2.0.0
-git push origin v2.0.0
+git tag v2.1.0
+git push origin v2.1.0
 ```
 
 ## Co tłumaczy paczka

@@ -7,3 +7,4 @@ obj/
 .cloud-attachments/
 .work/
 __pycache__/
+dist/ED-Spolszczenie-Setup-*.exe

@@ -35,17 +35,34 @@ jobs:
         run: |
           Compress-Archive -Path dist/Spolszczenie/* -DestinationPath publish/ED-Spolszczenie-Pack.zip -Force
 
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          Copy-Item publish/ED-Spolszczenie-Launcher.exe dist/ -Force
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$version" installer\ED-Spolszczenie.iss
+          if (-not (Test-Path "dist/ED-Spolszczenie-Setup-$version.exe")) {
+            throw "Installer nie został zbudowany"
+          }
+
       - name: Create release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "${{ github.ref_name }}"
+          $setup = "dist/ED-Spolszczenie-Setup-$($tag.TrimStart('v')).exe"
           if ("${{ github.event_name }}" -eq "workflow_dispatch") {
             $tag = "v2.0.0"
+            $setup = "dist/ED-Spolszczenie-Setup-2.0.0.exe"
           }
           gh release create $tag `
             publish/ED-Spolszczenie-Launcher.exe `
             publish/ED-Spolszczenie-Pack.zip `
+            $setup `
             --title "ED Spolszczenie $tag" `
             --generate-notes

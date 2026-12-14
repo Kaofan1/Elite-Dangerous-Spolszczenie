@@ -14,11 +14,21 @@ Repozytorium: <https://github.com/Kaofan1/Elite-Dangerous-Spolszczenie>
 
 ## Pobieranie i instalacja
 
-1. Wejdź w zakładkę **Releases** i pobierz `ED-Spolszczenie-Launcher.exe`.
-2. Uruchom plik. Nie trzeba instalować .NET — launcher jest samodzielny. Gdy nie ma paczki obok launchera, pobiera ją sam z GitHuba.
-3. Wybierz wykrytą wersję gry.
-4. Kliknij **Zainstaluj spolszczenie**.
-5. Uruchom grę.
+### Instalator (zalecany)
+
+1. Wejdź w zakładkę **Releases** i pobierz `ED-Spolszczenie-Setup-<wersja>.exe`.
+2. Uruchom instalator. Nie trzeba mieć uprawnień administratora, nie trzeba instalować .NET.
+3. Instalator kopiuje launcher i pełną paczkę tłumaczenia do `%LOCALAPPDATA%\Programs\ED Spolszczenie` i dodaje skrót w menu Start.
+4. Uruchom launcher i wybierz wykrytą wersję gry.
+5. Kliknij **Zainstaluj spolszczenie**.
+6. Uruchom grę.
+
+Odinstalowanie: **Ustawienia → Aplikacje** albo skrót **Odinstaluj ED Spolszczenie** w menu Start. Kopia zapasowa i ustawienia w `%LOCALAPPDATA%\ED-Spolszczenie` zostają na dysku.
+
+### Wersja przenośna
+
+1. Pobierz `ED-Spolszczenie-Launcher.exe`.
+2. Uruchom plik. Gdy nie ma paczki obok launchera, pobiera ją sam z GitHuba.
 
 Launcher zapisuje kopię zapasową w `%LOCALAPPDATA%\ED-Spolszczenie\backup`. Przycisk **Przywróć angielski** odkłada oryginalne pliki.
 
@@ -78,6 +88,14 @@ dotnet publish src/EdSpolszczenieLauncher/EdSpolszczenieLauncher.csproj \
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
   -p:EnableCompressionInSingleFile=true -o dist
 ```
+
+Instalator Windows (Inno Setup 6):
+
+```bash
+ISCC.exe /DMyAppVersion=2.2.1 installer\ED-Spolszczenie.iss
+```
+
+Wynik to `dist/ED-Spolszczenie-Setup-2.2.1.exe`. Workflow wydania buduje go sam.
 
 Ponowne wygenerowanie paczki:
 

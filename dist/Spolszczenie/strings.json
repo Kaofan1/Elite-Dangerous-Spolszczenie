@@ -1,0 +1,1352 @@
+[
+  {
+    "key": "menu_newgame",
+    "english": "Start",
+    "polish": "Graj",
+    "reviewed": true
+  },
+  {
+    "key": "menu_multiplayer",
+    "english": "Continue",
+    "polish": "Kontynuuj",
+    "reviewed": true
+  },
+  {
+    "key": "menu_buygameextras",
+    "english": "Livery & Commander",
+    "polish": "Malowanie i dowódca",
+    "reviewed": true
+  },
+  {
+    "key": "menu_options",
+    "english": "Options",
+    "polish": "Opcje",
+    "reviewed": true
+  },
+  {
+    "key": "menu_title_gamenews",
+    "english": "What's Happening",
+    "polish": "Co nowego",
+    "reviewed": true
+  },
+  {
+    "key": "menu_title_helpandinfo",
+    "english": "Help and Info",
+    "polish": "Pomoc i informacje",
+    "reviewed": true
+  },
+  {
+    "key": "menu_quit",
+    "english": "Exit",
+    "polish": "Wyjście",
+    "reviewed": true
+  },
+  {
+    "key": "menu_friends_and_private_groups",
+    "english": "Social",
+    "polish": "Społeczność",
+    "reviewed": true
+  },
+  {
+    "key": "menu_opengamestore2",
+    "english": "Store",
+    "polish": "Sklep",
+    "reviewed": true
+  },
+  {
+    "key": "menu_title_main_menu",
+    "english": "Main menu",
+    "polish": "Menu główne",
+    "reviewed": true
+  },
+  {
+    "key": "menu_resume",
+    "english": "Resume",
+    "polish": "Wznów",
+    "reviewed": true
+  },
+  {
+    "key": "menu_quit_to_main",
+    "english": "Exit to main menu",
+    "polish": "Powrót do menu głównego",
+    "reviewed": true
+  },
+  {
+    "key": "menu_quit_to_desktop",
+    "english": "Quit To Desktop",
+    "polish": "Zamknij grę",
+    "reviewed": true
+  },
+  {
+    "key": "menu_quit_pg",
+    "english": "Exit To Desktop",
+    "polish": "Zamknij grę",
+    "reviewed": true
+  },
+  {
+    "key": "menu_back_to_main",
+    "english": "Back to main menu",
+    "polish": "Powrót do menu głównego",
+    "reviewed": true
+  },
+  {
+    "key": "menu_back_to_options",
+    "english": "Back to options",
+    "polish": "Powrót do opcji",
+    "reviewed": true
+  },
+  {
+    "key": "menu_back_to_pause",
+    "english": "Back to game menu",
+    "polish": "Powrót do menu gry",
+    "reviewed": true
+  },
+  {
+    "key": "menu_open_play",
+    "english": "Open Play",
+    "polish": "Gra otwarta",
+    "reviewed": true
+  },
+  {
+    "key": "menu_solo",
+    "english": "Solo Play",
+    "polish": "Gra solo",
+    "reviewed": true
+  },
+  {
+    "key": "menu_training",
+    "english": "Training",
+    "polish": "Szkolenie",
+    "reviewed": true
+  },
+  {
+    "key": "menu_apply",
+    "english": "Apply",
+    "polish": "Zastosuj",
+    "reviewed": true
+  },
+  {
+    "key": "menu_back",
+    "english": "Cancel",
+    "polish": "Anuluj",
+    "reviewed": true
+  },
+  {
+    "key": "menu_controlsoptions",
+    "english": "Controls",
+    "polish": "Sterowanie",
+    "reviewed": true
+  },
+  {
+    "key": "menu_title_options",
+    "english": "Options",
+    "polish": "Opcje",
+    "reviewed": true
+  },
+  {
+    "key": "menu_title_audio_options",
+    "english": "Audio",
+    "polish": "Dźwięk",
+    "reviewed": true
+  },
+  {
+    "key": "menu_title_graphic_options",
+    "english": "Graphics",
+    "polish": "Grafika",
+    "reviewed": true
+  },
+  {
+    "key": "menu_title_binding_options",
+    "english": "Controls",
+    "polish": "Sterowanie",
+    "reviewed": true
+  },
+  {
+    "key": "menu_title_network_options",
+    "english": "Network",
+    "polish": "SIEĆ",
+    "reviewed": true
+  },
+  {
+    "key": "menu_title_credits",
+    "english": "Credits",
+    "polish": "Autorzy",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_back",
+    "english": "Back",
+    "polish": "Wstecz",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_exit",
+    "english": "Exit",
+    "polish": "Wyjście",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_cancel",
+    "english": "Cancel",
+    "polish": "Anuluj",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_apply",
+    "english": "Apply",
+    "polish": "Zastosuj",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_applychanges",
+    "english": "Apply Changes",
+    "polish": "Zastosuj zmiany",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_close",
+    "english": "Close",
+    "polish": "Zamknij",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_confirm",
+    "english": "Confirm",
+    "polish": "Potwierdź",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_help",
+    "english": "Help",
+    "polish": "Pomoc",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_nextstep",
+    "english": "Next Step",
+    "polish": "Następny krok",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_previousstep",
+    "english": "Previous Step",
+    "polish": "Poprzedni krok",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_search",
+    "english": "Search",
+    "polish": "Szukaj",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_sortby",
+    "english": "Sort By",
+    "polish": "Sortuj według",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_filter",
+    "english": "Filter",
+    "polish": "Filtr",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_savechanges",
+    "english": "Save changes",
+    "polish": "Zapisz zmiany",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_buyarx",
+    "english": "Buy Arx",
+    "polish": "Kup Arx",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_balance",
+    "english": "Balance",
+    "polish": "Saldo",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_loadingdata",
+    "english": "Loading Data...",
+    "polish": "Ładowanie danych...",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_processing",
+    "english": "Processing...",
+    "polish": "Przetwarzanie...",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_low",
+    "english": "Low",
+    "polish": "Niska",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_medium",
+    "english": "Medium",
+    "polish": "Średnia",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_high",
+    "english": "High",
+    "polish": "Wysoka",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_none",
+    "english": "None",
+    "polish": "Brak",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_all",
+    "english": "All",
+    "polish": "Wszystko",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_active",
+    "english": "Active",
+    "polish": "Aktywne",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_purchase",
+    "english": "Purchase",
+    "polish": "Kup",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_show",
+    "english": "Show",
+    "polish": "Pokaż",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_edit",
+    "english": "Edit",
+    "polish": "Edytuj",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_delete",
+    "english": "Delete",
+    "polish": "Usuń",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_sort",
+    "english": "Sort",
+    "polish": "Sortuj",
+    "reviewed": true
+  },
+  {
+    "key": "commonui_toggleall",
+    "english": "Toggle all",
+    "polish": "Przełącz wszystko",
+    "reviewed": true
+  },
+  {
+    "key": "dialog_yes",
+    "english": "Yes",
+    "polish": "Tak",
+    "reviewed": true
+  },
+  {
+    "key": "dialog_no",
+    "english": "No",
+    "polish": "Nie",
+    "reviewed": true
+  },
+  {
+    "key": "dialog_ok",
+    "english": "OK",
+    "polish": "OK",
+    "reviewed": true
+  },
+  {
+    "key": "dialog_cancel",
+    "english": "Cancel",
+    "polish": "Anuluj",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_dtshp3d_enabled",
+    "english": "Enabled",
+    "polish": "Włączone",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_dtshp3d_disabled",
+    "english": "Disabled",
+    "polish": "Wyłączone",
+    "reviewed": true
+  },
+  {
+    "key": "arcs_wallet",
+    "english": "My Arx",
+    "polish": "Moje Arx",
+    "reviewed": true
+  },
+  {
+    "key": "frontiercurrency_balance",
+    "english": "My Arx",
+    "polish": "Moje Arx",
+    "reviewed": true
+  },
+  {
+    "key": "frontiercurrency_totalrewards",
+    "english": "Total rewards from previous session:",
+    "polish": "Nagrody z poprzedniej sesji:",
+    "reviewed": true
+  },
+  {
+    "key": "frontiercurrency_capstatus",
+    "english": "Weekly cap: $#currValue;/$#maxValue;",
+    "polish": "Limit tygodniowy: $#currValue;/$#maxValue;",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_music",
+    "english": "Music",
+    "polish": "Muzyka",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_sfx",
+    "english": "Sound effects",
+    "polish": "Efekty dźwiękowe",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_ship_voice",
+    "english": "Ship voice",
+    "polish": "Głos statku",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_subtitles",
+    "english": "Subtitles",
+    "polish": "Napisy",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_mute",
+    "english": "Mute",
+    "polish": "Wycisz",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_music_mute",
+    "english": "Music mute",
+    "polish": "Wycisz muzykę",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_sfx_mute",
+    "english": "Sound effects mute",
+    "polish": "Wycisz efekty",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_ship_voice_mute",
+    "english": "Ship voice mute",
+    "polish": "Wycisz głos statku",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_music_volume",
+    "english": "Music volume",
+    "polish": "Głośność muzyki",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_sfx_volume",
+    "english": "Sound effects volume",
+    "polish": "Głośność efektów dźwiękowych",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_voice_volume",
+    "english": "Voice volume",
+    "polish": "Głośność głosu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_ship_voice_volume",
+    "english": "Ship voice volume",
+    "polish": "Głośność głosu statku",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_suit_voice_volume",
+    "english": "Suit voice volume",
+    "polish": "Głośność głosu kombinezonu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_menu_music",
+    "english": "Menu music",
+    "polish": "Muzyka menu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_combat_music",
+    "english": "Combat music",
+    "polish": "Muzyka walki",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_exploration_music",
+    "english": "Exploration music",
+    "polish": "Muzyka eksploracji",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_controllerrumble",
+    "english": "Controller Rumble",
+    "polish": "Wibracje pada",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_galnet_audio_language",
+    "english": "GalNet Audio Language",
+    "polish": "Język audio GalNet",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_galnet_audio_volume",
+    "english": "Playlist Volume",
+    "polish": "Głośność playlisty",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_standard",
+    "english": "Normal",
+    "polish": "Normalny",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_dynamic_range",
+    "english": "Dynamic range",
+    "polish": "Zakres dynamiki",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_home_theatre",
+    "english": "Full Range",
+    "polish": "Pełny zakres",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_small_speakers",
+    "english": "Small speakers",
+    "polish": "Małe głośniki",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_optimise_for",
+    "english": "Optimise for",
+    "polish": "Optymalizuj dla",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_licensed_music_label",
+    "english": "Streamer Mode",
+    "polish": "Tryb streamera",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_licensed_music_notstreaming",
+    "english": "Not Streaming",
+    "polish": "Nie transmituję",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_licensed_music_streaming",
+    "english": "Streaming",
+    "polish": "Transmituję",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_player_communication",
+    "english": "Player voice communication",
+    "polish": "Komunikacja głosowa graczy",
+    "reviewed": true
+  },
+  {
+    "key": "menu_audio_air_traffic_control_volume",
+    "english": "NPC Voice Volume",
+    "polish": "Głośność głosów NPC",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_resolution",
+    "english": "Resolution",
+    "polish": "Rozdzielczość",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_resolution_setting",
+    "english": "Resolution",
+    "polish": "Rozdzielczość",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_fullscreen",
+    "english": "Fullscreen",
+    "polish": "Pełny ekran",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_fullscreen_full",
+    "english": "Fullscreen",
+    "polish": "Pełny ekran",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_fullscreen_borderless",
+    "english": "Borderless",
+    "polish": "Okno bez ramki",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_fullscreen_windowed",
+    "english": "Windowed",
+    "polish": "Okno",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_refresh_rate",
+    "english": "Refresh rate",
+    "polish": "Częstotliwość odświeżania",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_vertical_sync",
+    "english": "Vertical sync",
+    "polish": "Synchronizacja pionowa",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_frame_limiter",
+    "english": "Frame rate limit",
+    "polish": "Limit klatek",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_fov",
+    "english": "Field of view",
+    "polish": "Pole widzenia",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_humanoidfov",
+    "english": "On Foot Field of view",
+    "polish": "Pole widzenia pieszo",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_gamma",
+    "english": "Gamma",
+    "polish": "Gamma",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_gamma_settings_title",
+    "english": "Gamma Settings",
+    "polish": "Ustawienia gamma",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_gamma_option",
+    "english": "Adjust gamma settings",
+    "polish": "Dostosuj gamma",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_dashboard_gui_brightness",
+    "english": "Dashboard brightness",
+    "polish": "Jasność pulpitu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_preset",
+    "english": "Preset",
+    "polish": "Ustawienie wstępne",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_preset_low",
+    "english": "Low",
+    "polish": "Niska",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_preset_mid",
+    "english": "Mid",
+    "polish": "Średnia",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_preset_high",
+    "english": "High",
+    "polish": "Wysoka",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_preset_ultra",
+    "english": "Ultra",
+    "polish": "Ultra",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_preset_custom",
+    "english": "Custom",
+    "polish": "Własne",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_title_display",
+    "english": "Display",
+    "polish": "Ekran",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_title_quality",
+    "english": "Quality",
+    "polish": "Jakość",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_texture_quality",
+    "english": "Texture quality",
+    "polish": "Jakość tekstur",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_texturefilter_quality",
+    "english": "Texture filter quality",
+    "polish": "Jakość filtrowania tekstur",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_shadow_quality",
+    "english": "Shadow quality",
+    "polish": "Jakość cieni",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_spotshadow_quality",
+    "english": "Spot Shadow quality",
+    "polish": "Jakość cieni punktowych",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_directionalshadow_quality",
+    "english": "Directional Shadow quality",
+    "polish": "Jakość cieni kierunkowych",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_environment_quality",
+    "english": "Environment quality",
+    "polish": "Jakość otoczenia",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_model_quality",
+    "english": "Model quality",
+    "polish": "Jakość modeli",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_model_lod_distance",
+    "english": "Model draw distance",
+    "polish": "Zasięg rysowania modeli",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_material_quality",
+    "english": "Material quality",
+    "polish": "Jakość materiałów",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_terrain_quality",
+    "english": "Terrain quality",
+    "polish": "Jakość terenu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_terrain_material_quality",
+    "english": "Terrain material quality",
+    "polish": "Jakość materiałów terenu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_terrain_sampler_quality",
+    "english": "Terrain sampler quality",
+    "polish": "Jakość próbkowania terenu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_terrain_lod_blending_quality",
+    "english": "Terrain LOD Blending",
+    "polish": "Przenikanie LOD terenu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_galaxymap_quality",
+    "english": "Galaxy map quality",
+    "polish": "Jakość mapy galaktyki",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_galaxy_background_quality",
+    "english": "Galaxy background quality",
+    "polish": "Jakość tła galaktyki",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_planet_quality",
+    "english": "Planet quality",
+    "polish": "Jakość planet",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_antialiasing",
+    "english": "Anti-aliasing",
+    "polish": "Wygładzanie krawędzi",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_ssaa",
+    "english": "SuperSampling",
+    "polish": "Superpróbkowanie",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_ambient_occlusion",
+    "english": "Ambient occlusion",
+    "polish": "Okluzja otoczenia",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_bloom",
+    "english": "Bloom",
+    "polish": "Poświata",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_blur",
+    "english": "Blur",
+    "polish": "Rozmycie",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_lens_flares",
+    "english": "Lens flare quality",
+    "polish": "Jakość odblasków soczewki",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_volumetrics_quality",
+    "english": "Volumetric effects quality",
+    "polish": "Jakość efektów objętościowych",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_particleeffects_quality",
+    "english": "Particle effects quality",
+    "polish": "Jakość cząsteczek",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_jet_cone_quality",
+    "english": "Jet cone quality",
+    "polish": "Jakość stożka odrzutu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_adapter",
+    "english": "Adapter",
+    "polish": "Karta graficzna",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_adpater",
+    "english": "Monitor",
+    "polish": "Monitor",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_uiscale",
+    "english": "UI Scale",
+    "polish": "Skala interfejsu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_upscaling",
+    "english": "Upscaling",
+    "polish": "Skalowanie obrazu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_hardware_cursor",
+    "english": "Mouse Cursor",
+    "polish": "Kursor myszy",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_cursor_os",
+    "english": "OS Cursor",
+    "polish": "Kursor systemowy",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_disablecamerashake",
+    "english": "Reduce Camera Shake",
+    "polish": "Ogranicz wstrząs kamery",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_shader_warming",
+    "english": "Shader preparation on startup",
+    "polish": "Przygotowanie shaderów przy starcie",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_ffxcas_intensity",
+    "english": "Sharpening intensity",
+    "polish": "Ostrość obrazu",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_dof_quality",
+    "english": "Depth of Field",
+    "polish": "Głębia ostrości",
+    "reviewed": true
+  },
+  {
+    "key": "menu_graphic_performance_quality_setting",
+    "english": "Performance & Quality",
+    "polish": "Wydajność i jakość",
+    "reviewed": true
+  },
+  {
+    "key": "comms_chat",
+    "english": "Chat",
+    "polish": "Czat",
+    "reviewed": true
+  },
+  {
+    "key": "comms_social",
+    "english": "Social",
+    "polish": "Społeczność",
+    "reviewed": true
+  },
+  {
+    "key": "comms_panel_contacts",
+    "english": "Contacts",
+    "polish": "Kontakty",
+    "reviewed": true
+  },
+  {
+    "key": "comms_back",
+    "english": "Back",
+    "polish": "Wstecz",
+    "reviewed": true
+  },
+  {
+    "key": "comms_cancel",
+    "english": "Cancel",
+    "polish": "Anuluj",
+    "reviewed": true
+  },
+  {
+    "key": "comms_options",
+    "english": "Options",
+    "polish": "Opcje",
+    "reviewed": true
+  },
+  {
+    "key": "menu_commandershipstatus_docked",
+    "english": "Docked",
+    "polish": "Zadokowany",
+    "reviewed": true
+  },
+  {
+    "key": "menu_commandershipstatus_dead",
+    "english": "Dead",
+    "polish": "Martwy",
+    "reviewed": true
+  },
+  {
+    "key": "int_panel_options",
+    "english": "Options",
+    "polish": "Opcje",
+    "reviewed": true
+  },
+  {
+    "key": "int_panel_ship_tab_label",
+    "english": "Ship",
+    "polish": "Statek",
+    "reviewed": true
+  },
+  {
+    "key": "int_panel_modules_tab_label",
+    "english": "Modules",
+    "polish": "Moduły",
+    "reviewed": true
+  },
+  {
+    "key": "int_panel_codex",
+    "english": "Codex",
+    "polish": "Kodeks",
+    "reviewed": true
+  },
+  {
+    "key": "int_panel_squadrons",
+    "english": "Squadrons",
+    "polish": "Eskadry",
+    "reviewed": true
+  },
+  {
+    "key": "int_panel_training",
+    "english": "Training",
+    "polish": "Szkolenie",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_title",
+    "english": "Galaxy Map",
+    "polish": "Mapa galaktyki",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_mode",
+    "english": "Galaxy Map",
+    "polish": "Mapa galaktyki",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_back",
+    "english": "Back",
+    "polish": "Wstecz",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_exit",
+    "english": "Exit",
+    "polish": "Wyjście",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_options_panel_label",
+    "english": "Options",
+    "polish": "Opcje",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_info_services_contacts",
+    "english": "Contacts",
+    "polish": "Kontakty",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_info_services_missions",
+    "english": "Missions",
+    "polish": "Misje",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_info_services_outfitting",
+    "english": "Outfitting",
+    "polish": "Wyposażenie",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_info_services_shipyard",
+    "english": "Shipyard",
+    "polish": "Stocznia",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_missions_header",
+    "english": "Missions",
+    "polish": "Misje",
+    "reviewed": true
+  },
+  {
+    "key": "galaxy_map_engineer_marker_option_label",
+    "english": "Engineers",
+    "polish": "Inżynierowie",
+    "reviewed": true
+  },
+  {
+    "key": "shipyard_title",
+    "english": "Shipyard",
+    "polish": "Stocznia",
+    "reviewed": true
+  },
+  {
+    "key": "shipyard_back",
+    "english": "Back",
+    "polish": "Wstecz",
+    "reviewed": true
+  },
+  {
+    "key": "shipyard_exit",
+    "english": "Exit",
+    "polish": "Wyjście",
+    "reviewed": true
+  },
+  {
+    "key": "outfitting2_outfitting",
+    "english": "Outfitting",
+    "polish": "Wyposażenie",
+    "reviewed": true
+  },
+  {
+    "key": "outfitting2_store",
+    "english": "Store",
+    "polish": "Sklep",
+    "reviewed": true
+  },
+  {
+    "key": "outfitting2_livery",
+    "english": "Livery",
+    "polish": "Malowanie",
+    "reviewed": true
+  },
+  {
+    "key": "station_services_missions_menu",
+    "english": "Mission Board",
+    "polish": "Tablica misji",
+    "reviewed": true
+  },
+  {
+    "key": "station_services_contacts_menu",
+    "english": "Contacts",
+    "polish": "Kontakty",
+    "reviewed": true
+  },
+  {
+    "key": "station_services_news_title",
+    "english": "News",
+    "polish": "Wiadomości",
+    "reviewed": true
+  },
+  {
+    "key": "station_services_back",
+    "english": "Back",
+    "polish": "Wstecz",
+    "reviewed": true
+  },
+  {
+    "key": "station_services_exit",
+    "english": "Exit",
+    "polish": "Wyjście",
+    "reviewed": true
+  },
+  {
+    "key": "station_services_services_menu",
+    "english": "Home",
+    "polish": "Główna",
+    "reviewed": true
+  },
+  {
+    "key": "station_services_shipwright",
+    "english": "Shipyard",
+    "polish": "Stocznia",
+    "reviewed": true
+  },
+  {
+    "key": "station_services_maintenance_menu_short",
+    "english": "Maintenance",
+    "polish": "Konserwacja",
+    "reviewed": true
+  },
+  {
+    "key": "market_category_missions",
+    "english": "Missions",
+    "polish": "Misje",
+    "reviewed": true
+  },
+  {
+    "key": "market_exit",
+    "english": "Exit",
+    "polish": "Wyjście",
+    "reviewed": true
+  },
+  {
+    "key": "market_cancel",
+    "english": "Cancel",
+    "polish": "Anuluj",
+    "reviewed": true
+  },
+  {
+    "key": "market_settings",
+    "english": "Settings",
+    "polish": "Ustawienia",
+    "reviewed": true
+  },
+  {
+    "key": "friendsman_title",
+    "english": "Social",
+    "polish": "Społeczność",
+    "reviewed": true
+  },
+  {
+    "key": "friendsman_back",
+    "english": "Back",
+    "polish": "Wstecz",
+    "reviewed": true
+  },
+  {
+    "key": "friendsman_exit",
+    "english": "Exit",
+    "polish": "Wyjście",
+    "reviewed": true
+  },
+  {
+    "key": "friendsman_yes",
+    "english": "Yes",
+    "polish": "Tak",
+    "reviewed": true
+  },
+  {
+    "key": "friendsman_no",
+    "english": "No",
+    "polish": "Nie",
+    "reviewed": true
+  },
+  {
+    "key": "friendsman_accept",
+    "english": "Accept",
+    "polish": "Akceptuj",
+    "reviewed": true
+  },
+  {
+    "key": "codex",
+    "english": "Codex",
+    "polish": "Kodeks",
+    "reviewed": true
+  },
+  {
+    "key": "codex_back",
+    "english": "Back",
+    "polish": "Wstecz",
+    "reviewed": true
+  },
+  {
+    "key": "codex_exit",
+    "english": "Exit",
+    "polish": "Wyjście",
+    "reviewed": true
+  },
+  {
+    "key": "codex_commander_button_header",
+    "english": "Commander",
+    "polish": "Dowódca",
+    "reviewed": true
+  },
+  {
+    "key": "codex_pilotshandbook_engineers_header",
+    "english": "Engineers",
+    "polish": "Inżynierowie",
+    "reviewed": true
+  },
+  {
+    "key": "video_title_engineers",
+    "english": "Engineers",
+    "polish": "Inżynierowie",
+    "reviewed": true
+  },
+  {
+    "key": "crew_type_shipyard",
+    "english": "Shipyard",
+    "polish": "Stocznia",
+    "reviewed": true
+  },
+  {
+    "key": "crew_type_outfitting",
+    "english": "Outfitting",
+    "polish": "Wyposażenie",
+    "reviewed": true
+  },
+  {
+    "key": "support_ship_services_shipyard",
+    "english": "Shipyard",
+    "polish": "Stocznia",
+    "reviewed": true
+  },
+  {
+    "key": "support_ship_services_outfitting",
+    "english": "Outfitting",
+    "polish": "Wyposażenie",
+    "reviewed": true
+  },
+  {
+    "key": "multicrew_back",
+    "english": "Back",
+    "polish": "Wstecz",
+    "reviewed": true
+  },
+  {
+    "key": "multicrew_cancel",
+    "english": "Cancel",
+    "polish": "Anuluj",
+    "reviewed": true
+  },
+  {
+    "key": "multicrew_continue",
+    "english": "Continue",
+    "polish": "Kontynuuj",
+    "reviewed": true
+  },
+  {
+    "key": "multicrew_exit",
+    "english": "Exit",
+    "polish": "Wyjście",
+    "reviewed": true
+  },
+  {
+    "key": "multicrew_ship",
+    "english": "Ship",
+    "polish": "Statek",
+    "reviewed": true
+  },
+  {
+    "key": "currency_unit",
+    "english": "credits",
+    "polish": "kredyty",
+    "reviewed": true
+  },
+  {
+    "key": "gamestore2_new",
+    "english": "New",
+    "polish": "Nowe",
+    "reviewed": true
+  },
+  {
+    "key": "transaction_panel_status_new",
+    "english": "New",
+    "polish": "Nowy",
+    "reviewed": true
+  },
+  {
+    "key": "pg_outfitting_new",
+    "english": "New",
+    "polish": "Nowe",
+    "reviewed": true
+  }
+]

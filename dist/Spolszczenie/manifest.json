@@ -1,0 +1,29 @@
+{
+  "name": "Spolszczenie PL (pakiet startowy)",
+  "version": "0.3.5",
+  "gameVersion": "4.5.0.0",
+  "description": "Polskie menu, opcje i wspólne przyciski. Pełna czcionka gry, bez zmiany fontów.",
+  "stringsFile": "strings.json",
+  "files": [
+    {
+      "source": "files/DINPUT8.dll",
+      "target": "DINPUT8.dll"
+    },
+    {
+      "source": "files/ed_loc_ru.bin",
+      "target": "ed_loc_ru.bin"
+    },
+    {
+      "source": "files/ed_loc_config.ini",
+      "target": "ed_loc_config.ini"
+    },
+    {
+      "source": "files/ed_loc_patch.json",
+      "target": "ed_loc_patch.json"
+    },
+    {
+      "source": "files/ed_raw_patch.json",
+      "target": "ed_raw_patch.json"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+ED Spolszczenie Launcher — informacje o plikach dodatku
+=======================================================
+
+Plik DINPUT8.dll w tym pakiecie pochodzi z projektu:
+
+  ED RU FIX (ed-localization-fix) wersja 1.2.1
+  https://github.com/Gitveu/ed-localization-fix
+  Licencja: GNU GPL v3 (pełny tekst w LICENSE-ED-RU-FIX.txt)
+
+Autor projektu: Gitveu i współtwórcy.
+Ten dodatek podmienia teksty w pamięci gry. Nie zmienia plików Win64.
+
+Polskie teksty w pliku ed_loc_ru.bin przygotowano dla tego pakietu.
+Pakiet nie jest powiązany z Frontier Developments.
+
+Aby usunąć dodatek, usuń z folderu gry:
+  DINPUT8.dll, ed_loc_ru.bin, ed_loc_config.ini,
+  ed_loc_patch.json, ed_raw_patch.json, ed_cyrillic_font*.log
+
+Launcher robi kopię zapasową i potrafi przywrócić stan angielski.

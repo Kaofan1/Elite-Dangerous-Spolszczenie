@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+      - "[0-9]*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish launcher
+        shell: pwsh
+        run: |
+          dotnet publish src/EdSpolszczenieLauncher/EdSpolszczenieLauncher.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -o publish
+
+      - name: Pack translation
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/Spolszczenie/* -DestinationPath publish/ED-Spolszczenie-Pack.zip -Force
+
+      - name: Create release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $tag = "v2.0.0"
+          }
+          gh release create $tag `
+            publish/ED-Spolszczenie-Launcher.exe `
+            publish/ED-Spolszczenie-Pack.zip `
+            --title "ED Spolszczenie $tag" `
+            --generate-notes

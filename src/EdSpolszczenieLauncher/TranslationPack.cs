@@ -191,9 +191,11 @@ public static class TranslationPack
                 report.Warning("Polski tekst jest taki sam jak angielski. Sprawdź, czy to nazwa własna.", label);
             }
 
-            if (entry.Polish.Length > 500)
+            if (entry.Polish.Length > 500 && entry.Polish.Length > entry.English.Length * 1.3)
             {
-                report.Warning($"Bardzo długi tekst ({entry.Polish.Length} znaków) może zostać obcięty w grze.", label);
+                report.Warning(
+                    $"Polski tekst jest znacznie dłuższy od angielskiego ({entry.Polish.Length} znaków, angielski ma {entry.English.Length}) i może zostać obcięty w grze.",
+                    label);
             }
         }
     }

@@ -27,12 +27,15 @@ ENGLISH_URL = (
     "extracted/english_uk.json"
 )
 
-PACK_VERSION = "1.0.0"
+PACK_VERSION = "1.1.0"
 PACK_NAME = "Spolszczenie PL (pełne)"
 PACK_DESC = "Pełne polskie tłumaczenie interfejsu i tekstów gry. Poprawne polskie znaki."
 
 SYMBOL_RE = re.compile(r"\$(?:#)?[A-Za-z0-9_]+;|\{[^{}]*\}")
 NEWLINE_RE = re.compile(r"\\n")
+TAG_RE = re.compile(r"<[ \t]*/?[ \t]*[A-Za-z][^<>]*>")
+VALID_TAG_RE = re.compile(
+    r"</?(?:a|b|br|em|i|u|li|ol|ul|p|font|span|sighs|faction)(?:\s[^<>]*)?/?>", re.IGNORECASE)
 
 
 def load_english():
@@ -79,6 +82,193 @@ REPLACE = [
 ]
 
 
+def repair_html(english, polish):
+    """Naprawia znaczniki i usuwa resztki, ktore nie sa poprawnym znacznikiem."""
+    text, state = repair_html_impl(english, polish)
+    cleaned = TAG_RE.sub(
+        lambda match: (
+            match.group(0)
+            if VALID_TAG_RE.fullmatch(match.group(0)) or len(match.group(0)) > 40
+            else ""
+        ),
+        text,
+    )
+    if cleaned != text:
+        state = "naprawione"
+    if any(not VALID_TAG_RE.fullmatch(tag) for tag in TAG_RE.findall(cleaned)):
+        # Nie da sie naprawic: lepiej pokazac angielski niz resztki znacznikow.
+        return english, "angielski"
+    return cleaned, state
+
+
+def repair_html_impl(english, polish):
+    """Przywraca znaczniki HTML z tekstu angielskiego.
+
+    Tlumaczenie maszynowe rozbija znaczniki, np. ``<b>`` na ``< b >``.
+    Znaczniki w polskim tekscie zachowuja kolejnosc, wiec wystarczy podmienic
+    je po kolei na te z angielskiego. Gdy liczba znacznikow sie rozni, usuwamy
+    uszkodzone znaczniki, zeby w grze nie bylo widac smieci.
+
+    Zwraca (tekst, stan), gdzie stan to ``ok``, ``naprawione`` lub ``usuniete``.
+    """
+    english_tags = TAG_RE.findall(english)
+    if not english_tags:
+        return polish, "ok"
+    polish_tags = TAG_RE.findall(polish)
+    if polish_tags == english_tags:
+        return polish, "ok"
+    if len(polish_tags) == len(english_tags):
+        tags = iter(english_tags)
+        return TAG_RE.sub(lambda _: next(tags), polish), "naprawione"
+
+    cleaned = TAG_RE.sub("", polish)
+
+    # Caly tekst otoczony jednym <font>...</font>.
+    whole = re.fullmatch(r"(<font[^>]*>)(.*)(</font>)", english, re.S)
+    if whole and len(english_tags) == 2 and not TAG_RE.findall(cleaned):
+        return whole.group(1) + cleaned + whole.group(3), "naprawione"
+
+    # Krotki przedrostek bez spacji, np. "[hint]", a potem <font>...</font>.
+    prefix = re.fullmatch(r"(\S+)(<font[^>]*>)(.*)(</font>)", english, re.S)
+    if prefix and len(english_tags) == 2 and not TAG_RE.findall(cleaned):
+        first = re.match(r"(\S+[ \t]*)", cleaned)
+        if first:
+            return first.group(1) + prefix.group(2) + cleaned[first.end():] + prefix.group(4), "naprawione"
+
+    # Tylko <br>: tlumaczenie zamienilo je na podwojne spacje.
+    if all(tag == "<br>" for tag in english_tags) and "\n" not in cleaned:
+        if len(re.findall(r"[ \t]{2,}", cleaned)) == len(english_tags):
+            return re.sub(r"[ \t]{2,}", "<br>", cleaned), "naprawione"
+        restored = place_breaks(english, cleaned, len(english_tags))
+        if restored:
+            return restored, "naprawione"
+
+    # Akapity z <br> i ostatni akapit w <font>: ustaw znaczniki na granicach akapitow.
+    restored = restore_segments(english, cleaned)
+    if restored:
+        return restored, "naprawione"
+
+    return cleaned, "usuniete"
+
+
+def restore_segments(english, polish):
+    """Przywraca <br> i <font> w tekscie bez znacznikow, gdy angielski ma akapity."""
+    if TAG_RE.findall(polish):
+        return None
+    tokens = re.split(r"(<[^<>]*>)", english)
+    blocks = []
+    pending_breaks = 0
+    pending_font = None
+    buf = ""
+    for tok in tokens:
+        if not tok:
+            continue
+        if tok.startswith("<") and tok.endswith(">"):
+            low = tok.lower()
+            if re.fullmatch(r"<br\s*/?>", low):
+                if buf:
+                    blocks.append([buf, pending_breaks, pending_font])
+                    buf, pending_font, pending_breaks = "", None, 0
+                pending_breaks += 1
+            elif low.startswith("<font"):
+                if buf:
+                    blocks.append([buf, pending_breaks, pending_font])
+                    buf, pending_font, pending_breaks = "", None, 0
+                pending_font = tok
+            elif low == "</font>":
+                if buf:
+                    blocks.append([buf, pending_breaks, pending_font])
+                    buf, pending_font, pending_breaks = "", None, 0
+            else:
+                return None
+        else:
+            buf += tok
+    if buf:
+        blocks.append([buf, pending_breaks, pending_font])
+        pending_breaks = 0
+    trailing_breaks = pending_breaks
+    if not blocks or (len(blocks) == 1 and not blocks[0][2] and not trailing_breaks):
+        return None
+    texts = [TAG_RE.sub("", t).strip() for t, _, _ in blocks]
+    if any(not t for t in texts):
+        return None
+    total = sum(len(t) for t in texts)
+    prefix = polish[:len(polish) - len(polish.lstrip())]
+    suffix = polish[len(polish.rstrip()):]
+    pl = polish.strip()
+    if total == 0 or not pl:
+        return None
+    sent = [m.end() for m in re.finditer(r"[.!?\u2026][\u201d\"'\u2019)]*(?=\s|$)", pl)
+            if m.end() < len(pl)]
+    words = [m.end() for m in re.finditer(r"\s+", pl) if m.end() < len(pl)]
+    cuts = []
+    prev = 0
+    cum = 0
+    for i in range(len(blocks) - 1):
+        cum += len(texts[i])
+        target = cum / total * len(pl)
+        ends_sentence = bool(re.search(r"[.!?\u2026][\u201d\"'\u2019)]*$", texts[i]))
+        pool = (sent if ends_sentence else words)
+        avail = [c for c in pool if c > prev]
+        if not avail:
+            avail = [c for c in words if c > prev]
+        if not avail:
+            return None
+        cut = min(avail, key=lambda c: abs(c - target))
+        if cut <= prev:
+            return None
+        cuts.append(cut)
+        prev = cut
+    parts = []
+    last = 0
+    for cut in cuts:
+        parts.append(pl[last:cut].strip())
+        last = cut
+    parts.append(pl[last:].strip())
+    if any(not p for p in parts):
+        return None
+    out = [prefix]
+    for idx, (_, brk, font) in enumerate(blocks):
+        piece = parts[idx]
+        if font:
+            piece = font + piece + "</font>"
+        out.append("<br>" * brk + piece)
+    out.append(suffix)
+    out.append("<br>" * trailing_breaks)
+    return "".join(out)
+
+
+def place_breaks(english, polish, count):
+    """Wstawia <br> na koncach zdan, proporcjonalnie do tekstu angielskiego."""
+    plain_english = TAG_RE.sub("", english)
+    if not plain_english or not polish:
+        return None
+    ends = [match.end() for match in re.finditer(r"[.!?\u2026](?=\s)", polish)]
+    if len(ends) < count:
+        return None
+    length = len(plain_english)
+    breaks = [match.start() for match in re.finditer(r"<br>", english)]
+    targets = [index / length for index in breaks]
+    chosen = []
+    for target in targets:
+        wanted = target * len(polish)
+        free = [end for end in ends if end not in chosen]
+        if not free:
+            return None
+        chosen.append(min(free, key=lambda end: abs(end - wanted)))
+    chosen.sort()
+    out = []
+    last = 0
+    for position in chosen:
+        out.append(polish[last:position].rstrip())
+        out.append("<br>")
+        last = position
+        while last < len(polish) and polish[last].isspace():
+            last += 1
+    out.append(polish[last:])
+    return "".join(out)
+
+
 def check(english, polish):
     """Zwraca liste problemow ze znacznikami."""
     problems = []
@@ -106,6 +296,9 @@ def main():
     problems = []
     untranslated = []
     missing = []
+    tags_repaired = 0
+    tags_removed = []
+    tags_english = []
 
     for key, value in english.items():
         text = str(value)
@@ -118,6 +311,13 @@ def main():
         elif polish is not curated.get(key):
             for old, new in REPLACE:
                 polish = polish.replace(old, new)
+        polish, tag_state = repair_html(text, polish)
+        if tag_state == "naprawione":
+            tags_repaired += 1
+        elif tag_state == "usuniete":
+            tags_removed.append(key)
+        elif tag_state == "angielski":
+            tags_english.append(key)
         if polish.strip() == text.strip():
             untranslated.append(key)
         found = check(text, polish)
@@ -137,6 +337,13 @@ def main():
 
     print(f"Wpisy: {len(entries)}, bez tlumaczenia: {len(missing)}, "
           f"niezmienione: {len(untranslated)}, problemy: {len(problems)}")
+    print(f"Naprawione znaczniki HTML: {tags_repaired}, "
+          f"usuniete znaczniki (inna liczba): {len(tags_removed)}, "
+          f"zostal angielski: {len(tags_english)}")
+    if tags_removed:
+        (WORK / "tags_removed.txt").write_text("\n".join(tags_removed), encoding="utf-8")
+    if tags_english:
+        (WORK / "tags_english.txt").write_text("\n".join(tags_english), encoding="utf-8")
 
     if problems:
         report = WORK / "problems.txt"

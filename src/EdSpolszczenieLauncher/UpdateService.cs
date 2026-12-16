@@ -16,7 +16,7 @@ public static class UpdateService
     public const string RepositoryUrl = "https://github.com/Kaofan1/Elite-Dangerous-Spolszczenie";
 
     /// <summary>Wersja paczki dolaczonej do najnowszego wydania.</summary>
-    public const string ExpectedPackVersion = "1.0.0";
+    public const string ExpectedPackVersion = "1.1.0";
     private const string LatestReleaseUrl =
         "https://api.github.com/repos/Kaofan1/Elite-Dangerous-Spolszczenie/releases/latest";
 

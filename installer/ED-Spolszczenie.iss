@@ -1,9 +1,9 @@
 ; Instalator launchera ED Spolszczenie.
-; Kompilacja: ISCC.exe /DMyAppVersion=2.2.2 installer\ED-Spolszczenie.iss
+; Kompilacja: ISCC.exe /DMyAppVersion=2.2.3 installer\ED-Spolszczenie.iss
 ; Wynik: dist\ED-Spolszczenie-Setup-<wersja>.exe
 
 #ifndef MyAppVersion
-  #define MyAppVersion "2.2.2"
+  #define MyAppVersion "2.2.3"
 #endif
 
 #define MyAppName "ED Spolszczenie"

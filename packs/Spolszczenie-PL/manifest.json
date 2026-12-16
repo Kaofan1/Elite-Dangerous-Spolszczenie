@@ -1,6 +1,6 @@
 {
   "name": "Spolszczenie PL (pełne)",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "gameVersion": "4.5.0.0",
   "description": "Pełne polskie tłumaczenie interfejsu i tekstów gry. Poprawne polskie znaki.",
   "stringsFile": "strings.json",

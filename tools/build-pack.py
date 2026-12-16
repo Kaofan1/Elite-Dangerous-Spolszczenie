@@ -27,7 +27,7 @@ ENGLISH_URL = (
     "extracted/english_uk.json"
 )
 
-PACK_VERSION = "1.1.0"
+PACK_VERSION = "1.2.0"
 PACK_NAME = "Spolszczenie PL (pełne)"
 PACK_DESC = "Pełne polskie tłumaczenie interfejsu i tekstów gry. Poprawne polskie znaki."
 

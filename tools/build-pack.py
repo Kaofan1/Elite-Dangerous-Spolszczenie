@@ -27,11 +27,11 @@ ENGLISH_URL = (
     "extracted/english_uk.json"
 )
 
-PACK_VERSION = "1.2.0"
+PACK_VERSION = "1.3.0"
 PACK_NAME = "Spolszczenie PL (pełne)"
 PACK_DESC = "Pełne polskie tłumaczenie interfejsu i tekstów gry. Poprawne polskie znaki."
 
-SYMBOL_RE = re.compile(r"\$(?:#)?[A-Za-z0-9_]+;|\{[^{}]*\}")
+SYMBOL_RE = re.compile(r"\$[^;<>]*;|\{[^{}]*\}")
 NEWLINE_RE = re.compile(r"\\n")
 TAG_RE = re.compile(r"<[ \t]*/?[ \t]*[A-Za-z][^<>]*>")
 VALID_TAG_RE = re.compile(
@@ -269,6 +269,20 @@ def place_breaks(english, polish, count):
     return "".join(out)
 
 
+def repair_symbols(english, polish):
+    """Przywraca symbole gry (np. ``$#value:number:separated=1;``) z tekstu angielskiego."""
+    en_syms = SYMBOL_RE.findall(english)
+    if not en_syms:
+        return polish
+    pl_syms = SYMBOL_RE.findall(polish)
+    if pl_syms == en_syms:
+        return polish
+    if len(pl_syms) == len(en_syms):
+        tokens = iter(en_syms)
+        return SYMBOL_RE.sub(lambda _: next(tokens), polish)
+    return polish
+
+
 def check(english, polish):
     """Zwraca liste problemow ze znacznikami."""
     problems = []
@@ -312,6 +326,7 @@ def main():
             for old, new in REPLACE:
                 polish = polish.replace(old, new)
         polish, tag_state = repair_html(text, polish)
+        polish = repair_symbols(text, polish)
         if tag_state == "naprawione":
             tags_repaired += 1
         elif tag_state == "usuniete":
